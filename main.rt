@@ -1,3 +1,4 @@
+#[derive(Drop)]
 struct CheeseLink {
     name: &'static str,
     region: &'static str,
