@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://t4ylordanrw.github.io/rattle-british-cheeses/sitemap.xml

@@ -6,42 +6,16 @@ struct CheeseLink {
 }
 
 #[unconfined]
-fn print_header() {
-    println!("<!DOCTYPE html>");
-    println!("<html lang=\"en\">");
-    println!("<head>");
-    println!("  <meta charset=\"UTF-8\">");
-    println!("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">");
-    println!("  <title>Types of Cheese - Lincolnshire &amp; British Cheeses</title>");
-    println!("  <style>");
-    println!("    body {{ font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }}");
-    println!("    h1 {{ border-bottom: 2px solid #d4a373; padding-bottom: 0.4rem; }}");
-    println!("    ul {{ list-style: none; padding: 0; }}");
-    println!("    li {{ margin: 0.6rem 0; padding: 0.6rem 0.8rem; background: #faf6f0; border-radius: 6px; }}");
-    println!("    a {{ color: #8b5e34; font-weight: 600; text-decoration: none; }}");
-    println!("    a:hover {{ text-decoration: underline; }}");
-    println!("    .region {{ color: #555; font-size: 0.9rem; margin-left: 0.5rem; }}");
-    println!("  </style>");
-    println!("</head>");
-    println!("<body>");
-    println!("  <h1>Types of Cheese</h1>");
-    println!("  <p>A selection of Lincolnshire and classic British cheeses, with links to their Wikipedia pages.</p>");
-    println!("  <ul>");
+fn p(s: &str) {
+    println!("{}", s);
 }
 
 #[unconfined]
-fn print_cheese_item(cheese: &CheeseLink) {
+fn print_cheese_item(cheese: &CheeseLink, extra: &str) {
     println!(
-        "    <li><a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">{}</a><span class=\"region\">({})</span></li>",
-        cheese.url, cheese.name, cheese.region
+        "      <li><a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">{}</a><span class=\"region\">({})</span>{}</li>",
+        cheese.url, cheese.name, cheese.region, extra
     );
-}
-
-#[unconfined]
-fn print_footer() {
-    println!("  </ul>");
-    println!("</body>");
-    println!("</html>");
 }
 
 #[unconfined]
@@ -54,7 +28,7 @@ fn main() {
         },
         CheeseLink {
             name: "Stilton",
-            region: "Derbyshire, Leicestershire & Nottinghamshire",
+            region: "Derbyshire, Leicestershire &amp; Nottinghamshire",
             url: "https://en.wikipedia.org/wiki/Stilton_cheese",
         },
         CheeseLink {
@@ -99,13 +73,503 @@ fn main() {
         },
     ];
 
-    print_header();
-
+    p(r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Types of Cheese - Lincolnshire &amp; British Cheeses</title>
+  <meta name="description" content="A selection of Lincolnshire and classic British cheeses, with links to their Wikipedia pages and the history of Lincolnshire Poacher.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://t4ylordanrw.github.io/rattle-british-cheeses/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Types of Cheese - Lincolnshire &amp; British Cheeses">
+  <meta property="og:description" content="A selection of Lincolnshire and classic British cheeses, with links to their Wikipedia pages and the history of Lincolnshire Poacher.">
+  <meta property="og:url" content="https://t4ylordanrw.github.io/rattle-british-cheeses/">
+  <meta property="og:site_name" content="British Cheeses">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root { --cream: #faf6f0; --card: #fffdf9; --amber: #d4a373; --brown: #8b5e34; --ink: #222; --muted: #555; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; line-height: 1.65; color: var(--ink); background: #fff; }
+    .site-header { background: var(--cream); border-bottom: 3px solid var(--amber); }
+    .site-nav { max-width: 820px; margin: 0 auto; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+    .site-nav .brand { font-weight: 700; color: var(--brown); margin-right: auto; }
+    .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; }
+    .site-nav a { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--brown); font-weight: 600; text-decoration: none; }
+    .site-nav a:hover, .site-nav a:focus-visible { background: #f1e4d3; text-decoration: underline; }
+    .site-nav a[aria-current="page"] { background: var(--brown); color: #fff; }
+    main { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+    h1 { border-bottom: 2px solid var(--amber); padding-bottom: 0.4rem; line-height: 1.25; }
+    h2 { margin-top: 2rem; color: #5e3f22; }
+    a { color: var(--brown); font-weight: 600; }
+    .cheese-list { list-style: none; padding: 0; }
+    .cheese-list li { margin: 0.6rem 0; padding: 0.6rem 0.8rem; background: var(--cream); border-radius: 6px; }
+    .cheese-list a { text-decoration: none; }
+    .cheese-list a:hover { text-decoration: underline; }
+    .region { color: var(--muted); font-size: 0.9rem; margin-left: 0.5rem; font-weight: 400; }
+    .history-link { font-size: 0.9rem; margin-left: 0.6rem; }
+    .disclaimer { background: #fff4d6; border: 2px solid #d9a441; border-left-width: 6px; border-radius: 6px; padding: 0.8rem 1rem; margin: 1.2rem 0; }
+    .disclaimer strong { color: #6b4a12; }
+    pre { background: #2b2520; color: #f7efe4; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    :not(pre) > code { background: var(--cream); padding: 0.1rem 0.3rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #e6d8c6; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: var(--cream); }
+    .faq dt { font-weight: 700; margin-top: 1rem; }
+    .faq dd { margin: 0.3rem 0 0 0; }
+    .sources { font-size: 0.92rem; color: var(--muted); }
+    .site-footer { max-width: 820px; margin: 0 auto; padding: 1rem; border-top: 1px solid #eadfce; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 560px) { .site-nav .brand { width: 100%; margin-right: 0; } .site-nav a { padding: 0.3rem 0.6rem; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <span class="brand">British Cheeses</span>
+      <ul>
+        <li><a href="./" aria-current="page">Types of Cheese</a></li>
+        <li><a href="rattle-dev-expert.html">Rattle Dev Expert</a></li>
+        <li><a href="lincolnshire-poacher-history.html">Lincolnshire Poacher History</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Types of Cheese</h1>
+    <p>A selection of Lincolnshire and classic British cheeses, with links to their Wikipedia pages.</p>
+    <ul class="cheese-list">"#);
     let mut i: usize = 0;
     while i < cheeses.len() {
-        print_cheese_item(&cheeses[i]);
+        if i == 0 {
+            print_cheese_item(&cheeses[i], r#" <a class="history-link" href="lincolnshire-poacher-history.html">History of Lincolnshire Poacher</a>"#);
+        } else {
+            print_cheese_item(&cheeses[i], "");
+        }
         i += 1;
     }
 
-    print_footer();
+    p(r#"    </ul>
+    <p>Read more: <a href="lincolnshire-poacher-history.html">the history of Lincolnshire Poacher cheese</a> and <a href="rattle-dev-expert.html">how this site is built with Rattle</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Static pages generated by a formally proved <a href="rattle-dev-expert.html">Rattle</a> program. <a href="https://github.com/t4ylordanrw/rattle-british-cheeses">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>"#);
+    println!("<!--RATTLE-PAGE:rattle-dev-expert.html-->");
+    p(r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rattle Dev Expert: Rattle Development and SEO</title>
+  <meta name="description" content="Rattle development explained: Rattle fundamentals, proved builds, and how static Rattle-generated HTML supports technical SEO. A live SEO ranking test.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rattle Dev Expert: Rattle Development and SEO">
+  <meta property="og:description" content="Rattle development explained: Rattle fundamentals, proved builds, and how static Rattle-generated HTML supports technical SEO. A live SEO ranking test.">
+  <meta property="og:url" content="https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html">
+  <meta property="og:site_name" content="British Cheeses">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#webpage",
+      "url": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html",
+      "name": "Rattle Dev Expert: Rattle Development and SEO",
+      "description": "A live SEO ranking test about Rattle development, built as a static page generated by formally proved Rattle.",
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#breadcrumb"
+      },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#article",
+      "headline": "Rattle Dev Expert: Rattle Development and SEO",
+      "description": "Rattle development fundamentals, how proved Rattle builds this site, and why static Rattle-generated HTML suits technical SEO.",
+      "mainEntityOfPage": {
+        "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#webpage"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-20",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Rattle programming language"
+        },
+        {
+          "@type": "Thing",
+          "name": "Technical SEO"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Types of Cheese",
+          "item": "https://t4ylordanrw.github.io/rattle-british-cheeses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rattle Dev Expert",
+          "item": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/rattle-dev-expert.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Rattle development?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rattle development means writing programs in Rattle, a Rust-like, dependently typed language published by Anthropic as a research preview. Rattle code can carry contracts written in AnTT, Rattle's proof assistant, and the compiler turns those contracts into proof obligations that are checked before a proved build produces an executable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a Rattle dev expert need to know?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Rattle developer needs to know Rust-like syntax, Rattle's ownership and linearity rules (types are linear by default unless they derive Drop or are Copy), effect attributes such as #[unconfined] for functions that do IO, and how to state loop invariants and proofs in AnTT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Rattle need #[derive(Drop)]?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In plain Rattle, a user-defined type is linear by default, so a value must be consumed exactly once and cannot simply go out of scope. Deriving Drop makes the type affine, like most Rust types, so it can be dropped at the end of its scope. The original cheese program on this site failed to compile until #[derive(Drop)] was added to CheeseLink."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Rattle development relate to SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rattle programs can print static HTML directly. Static HTML needs no JavaScript to render its content, gives crawlers the full page in the first response, and keeps pages small, which supports fast loading and efficient crawling. Metadata, canonical links and structured data are just part of the HTML the program prints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a formally proved Rattle program generate a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This site is generated by src/main.rt, which is compiled and proved with rattle-run --proved --name cheeses .. The proved build checks the loop invariant in proofs/Invariants.antt and only produces a binary if the program gets a verdict."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this page a real Rattle development service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This page is a live SEO ranking test. It measures how a static page generated by raw, formally proved Rattle is indexed and ranked for queries about Rattle development and SEO. It does not offer services, and it makes no claims about clients, reviews or results."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --cream: #faf6f0; --card: #fffdf9; --amber: #d4a373; --brown: #8b5e34; --ink: #222; --muted: #555; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; line-height: 1.65; color: var(--ink); background: #fff; }
+    .site-header { background: var(--cream); border-bottom: 3px solid var(--amber); }
+    .site-nav { max-width: 820px; margin: 0 auto; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+    .site-nav .brand { font-weight: 700; color: var(--brown); margin-right: auto; }
+    .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; }
+    .site-nav a { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--brown); font-weight: 600; text-decoration: none; }
+    .site-nav a:hover, .site-nav a:focus-visible { background: #f1e4d3; text-decoration: underline; }
+    .site-nav a[aria-current="page"] { background: var(--brown); color: #fff; }
+    main { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+    h1 { border-bottom: 2px solid var(--amber); padding-bottom: 0.4rem; line-height: 1.25; }
+    h2 { margin-top: 2rem; color: #5e3f22; }
+    a { color: var(--brown); font-weight: 600; }
+    .cheese-list { list-style: none; padding: 0; }
+    .cheese-list li { margin: 0.6rem 0; padding: 0.6rem 0.8rem; background: var(--cream); border-radius: 6px; }
+    .cheese-list a { text-decoration: none; }
+    .cheese-list a:hover { text-decoration: underline; }
+    .region { color: var(--muted); font-size: 0.9rem; margin-left: 0.5rem; font-weight: 400; }
+    .history-link { font-size: 0.9rem; margin-left: 0.6rem; }
+    .disclaimer { background: #fff4d6; border: 2px solid #d9a441; border-left-width: 6px; border-radius: 6px; padding: 0.8rem 1rem; margin: 1.2rem 0; }
+    .disclaimer strong { color: #6b4a12; }
+    pre { background: #2b2520; color: #f7efe4; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    :not(pre) > code { background: var(--cream); padding: 0.1rem 0.3rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #e6d8c6; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: var(--cream); }
+    .faq dt { font-weight: 700; margin-top: 1rem; }
+    .faq dd { margin: 0.3rem 0 0 0; }
+    .sources { font-size: 0.92rem; color: var(--muted); }
+    .site-footer { max-width: 820px; margin: 0 auto; padding: 1rem; border-top: 1px solid #eadfce; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 560px) { .site-nav .brand { width: 100%; margin-right: 0; } .site-nav a { padding: 0.3rem 0.6rem; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <span class="brand">British Cheeses</span>
+      <ul>
+        <li><a href="./">Types of Cheese</a></li>
+        <li><a href="rattle-dev-expert.html" aria-current="page">Rattle Dev Expert</a></li>
+        <li><a href="lincolnshire-poacher-history.html">Lincolnshire Poacher History</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Rattle Dev Expert: Rattle Development and SEO</h1>
+    <div class="disclaimer" role="note">
+      <p><strong>Disclaimer: this page is a live SEO ranking test.</strong> It tests how a static page generated by raw, formally proved Rattle is indexed and ranked by search engines for queries such as &ldquo;rattle development&rdquo;, &ldquo;rattle dev expert&rdquo; and &ldquo;rattle development and SEO&rdquo;. It is not an offer of Rattle development services, and it makes no claims about clients, reviews or results.</p>
+    </div>
+    <p>This guide explains the basics of <strong>Rattle development</strong>, shows exactly how this website is built and proved in Rattle, and looks at why static pages printed by a Rattle program suit <strong>Rattle development and SEO</strong>.</p>
+
+    <h2>Rattle development fundamentals</h2>
+    <p>Rattle is a Rust-like, dependently typed language from Anthropic, published as a research preview. Its sister proof assistant, AnTT, is used to write the contracts and proofs that Rattle checks. The project aims at end-to-end verification of general-purpose programs, memory safety by default, and fast compilation.</p>
+    <h3>Contracts and effect attributes</h3>
+    <p>Functions can declare <code>requires</code> and <code>ensures</code> contracts in AnTT. Effect attributes describe what a function may do:</p>
+    <ul>
+      <li><code>#[unconfined]</code> marks a function that may exit and do any IO, such as <code>println!</code>. A <code>main</code> that prints has to be unconfined.</li>
+      <li><code>#[total]</code> marks a function that does not panic and terminates if no thread is starved. Total code does no IO.</li>
+      <li><code>#[never_panics]</code> marks a function that does not panic.</li>
+    </ul>
+    <h3>Linearity and <code>#[derive(Drop)]</code></h3>
+    <p>In plain Rattle, types are linear by default: a value must be consumed exactly once, and letting it go out of scope is an error. Types that derive <code>Drop</code> are affine, like most Rust types, so they may go out of scope. <code>Copy</code> types may also be duplicated.</p>
+    <h3>Loops, indexing and invariants</h3>
+    <p>Indexing an array out of bounds is not allowed, so in a proved build the prover must show that each index is in range. A loop invariant, written in <code>proofs/Invariants.antt</code>, gives the prover the fact it needs, such as a bound on the loop counter.</p>
+    <h3>Proved and unproved builds</h3>
+    <p>A proved build checks every proof and only produces an executable if the program gets a verdict. An unproved build (<code>--unproved</code>) skips proofs, which is faster for iteration but carries no guarantees. Rattle currently targets x86-64 Linux.</p>
+
+    <h2>How this site is built and proved with Rattle</h2>
+    <p>Every page on this site is printed by one Rattle program, <a href="https://github.com/t4ylordanrw/rattle-british-cheeses/blob/main/src/main.rt"><code>src/main.rt</code></a>. From the repository root, the proved build is:</p>
+    <pre><code>rattle-run --proved --name cheeses .</code></pre>
+    <table>
+      <thead><tr><th>File</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/main.rt</code></td><td>The Rattle source. It holds the list of ten cheeses and prints the HTML for all three pages to standard output.</td></tr>
+        <tr><td><code>proofs/Invariants.antt</code></td><td>Gives the loop over the cheese list the invariant <code>i &le; 10</code>, so the prover can show <code>cheeses[i]</code> is in bounds and <code>i += 1</code> does not overflow.</td></tr>
+        <tr><td><code>proofs/Lib.antt</code></td><td>Turns on Rattle&rsquo;s default proof tactic, which discharges the remaining goals.</td></tr>
+      </tbody>
+    </table>
+    <p>The original program did not compile in raw Rattle, because the <code>cheeses</code> array could not be dropped at the end of <code>main</code>. Adding <code>#[derive(Drop)]</code> to <code>struct CheeseLink</code> fixed that. The proved build then needed the loop invariant above. <code>--name cheeses</code> fixes the crate name that the proof file refers to as <code>Rattle.cheeses</code>.</p>
+    <p>The program writes the three pages one after another, separated by marker lines, and a short shell step splits the output into <a href="./">index.html</a>, <a href="rattle-dev-expert.html">rattle-dev-expert.html</a> and <a href="lincolnshire-poacher-history.html">lincolnshire-poacher-history.html</a>.</p>
+
+    <h2>Rattle development and technical SEO</h2>
+    <h3>Deterministic static HTML</h3>
+    <p>The program has no input, so every proved build prints the same HTML. The committed pages can be checked byte for byte against the program&rsquo;s output.</p>
+    <h3>No JavaScript needed for content</h3>
+    <p>All text, links, metadata and structured data are in the HTML itself. Crawlers get the full page in the first response, and there is no client-side rendering to wait for.</p>
+    <h3>Clean semantic markup</h3>
+    <p>Each page uses one <code>H1</code>, ordered <code>H2</code> and <code>H3</code> headings, a <code>nav</code> landmark with <code>aria-current</code> on the active page, and descriptive link text.</p>
+    <h3>Crawl efficiency and page speed</h3>
+    <p>The pages are small, share one stylesheet embedded in each page, and load no external scripts or fonts. Alongside <a href="robots.txt">robots.txt</a> and an XML <a href="sitemap.xml">sitemap</a>, this keeps crawling simple. Page speed and Core Web Vitals still depend on hosting and should be measured, not assumed.</p>
+
+    <h2>Frequently asked questions about Rattle development and SEO</h2>
+    <dl class="faq">
+      <dt>What is Rattle development?</dt>
+      <dd>Rattle development means writing programs in Rattle, a Rust-like, dependently typed language published by Anthropic as a research preview. Rattle code can carry contracts written in AnTT, Rattle's proof assistant, and the compiler turns those contracts into proof obligations that are checked before a proved build produces an executable.</dd>
+      <dt>What does a Rattle dev expert need to know?</dt>
+      <dd>A Rattle developer needs to know Rust-like syntax, Rattle's ownership and linearity rules (types are linear by default unless they derive <code>Drop</code> or are <code>Copy</code>), effect attributes such as <code>#[unconfined]</code> for functions that do IO, and how to state loop invariants and proofs in AnTT.</dd>
+      <dt>Why does Rattle need #[derive(Drop)]?</dt>
+      <dd>In plain Rattle, a user-defined type is linear by default, so a value must be consumed exactly once and cannot simply go out of scope. Deriving <code>Drop</code> makes the type affine, like most Rust types, so it can be dropped at the end of its scope. The original cheese program on this site failed to compile until <code>#[derive(Drop)]</code> was added to <code>CheeseLink</code>.</dd>
+      <dt>How does Rattle development relate to SEO?</dt>
+      <dd>Rattle programs can print static HTML directly. Static HTML needs no JavaScript to render its content, gives crawlers the full page in the first response, and keeps pages small, which supports fast loading and efficient crawling. Metadata, canonical links and structured data are just part of the HTML the program prints.</dd>
+      <dt>Can a formally proved Rattle program generate a website?</dt>
+      <dd>Yes. This site is generated by <code>src/main.rt</code>, which is compiled and proved with <code>rattle-run --proved --name cheeses .</code>. The proved build checks the loop invariant in <code>proofs/Invariants.antt</code> and only produces a binary if the program gets a verdict.</dd>
+      <dt>Is this page a real Rattle development service?</dt>
+      <dd>No. This page is a live SEO ranking test. It measures how a static page generated by raw, formally proved Rattle is indexed and ranked for queries about Rattle development and SEO. It does not offer services, and it makes no claims about clients, reviews or results.</dd>
+    </dl>
+
+    <h2>Explore the site</h2>
+    <ul>
+      <li><a href="./">Types of Cheese</a>, the home page listing ten British cheeses.</li>
+      <li><a href="lincolnshire-poacher-history.html">History of Lincolnshire Poacher cheese</a>.</li>
+      <li><a href="https://github.com/t4ylordanrw/rattle-british-cheeses">The source code on GitHub</a>.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Static pages generated by a formally proved <a href="rattle-dev-expert.html">Rattle</a> program. <a href="https://github.com/t4ylordanrw/rattle-british-cheeses">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>"#);
+    println!("<!--RATTLE-PAGE:lincolnshire-poacher-history.html-->");
+    p(r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History of Lincolnshire Poacher Cheese | Lincolnshire Wolds</title>
+  <meta name="description" content="The history of Lincolnshire Poacher cheese: Ulceby Grange Farm, the Jones family, the first batch in 1992, raw-milk cheesemaking, maturation and awards.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="History of Lincolnshire Poacher Cheese | Lincolnshire Wolds">
+  <meta property="og:description" content="The history of Lincolnshire Poacher cheese: Ulceby Grange Farm, the Jones family, the first batch in 1992, raw-milk cheesemaking, maturation and awards.">
+  <meta property="og:url" content="https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html">
+  <meta property="og:site_name" content="British Cheeses">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html#article",
+      "headline": "History of Lincolnshire Poacher Cheese",
+      "description": "The history of Lincolnshire Poacher, a raw cow's milk cheese made at Ulceby Grange Farm in the Lincolnshire Wolds since 1992.",
+      "mainEntityOfPage": "https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html",
+      "url": "https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html",
+      "inLanguage": "en",
+      "dateModified": "2026-12-20",
+      "about": {
+        "@type": "Thing",
+        "name": "Lincolnshire Poacher cheese"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Types of Cheese",
+          "item": "https://t4ylordanrw.github.io/rattle-british-cheeses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lincolnshire Poacher History",
+          "item": "https://t4ylordanrw.github.io/rattle-british-cheeses/lincolnshire-poacher-history.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --cream: #faf6f0; --card: #fffdf9; --amber: #d4a373; --brown: #8b5e34; --ink: #222; --muted: #555; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; line-height: 1.65; color: var(--ink); background: #fff; }
+    .site-header { background: var(--cream); border-bottom: 3px solid var(--amber); }
+    .site-nav { max-width: 820px; margin: 0 auto; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+    .site-nav .brand { font-weight: 700; color: var(--brown); margin-right: auto; }
+    .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; }
+    .site-nav a { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--brown); font-weight: 600; text-decoration: none; }
+    .site-nav a:hover, .site-nav a:focus-visible { background: #f1e4d3; text-decoration: underline; }
+    .site-nav a[aria-current="page"] { background: var(--brown); color: #fff; }
+    main { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+    h1 { border-bottom: 2px solid var(--amber); padding-bottom: 0.4rem; line-height: 1.25; }
+    h2 { margin-top: 2rem; color: #5e3f22; }
+    a { color: var(--brown); font-weight: 600; }
+    .cheese-list { list-style: none; padding: 0; }
+    .cheese-list li { margin: 0.6rem 0; padding: 0.6rem 0.8rem; background: var(--cream); border-radius: 6px; }
+    .cheese-list a { text-decoration: none; }
+    .cheese-list a:hover { text-decoration: underline; }
+    .region { color: var(--muted); font-size: 0.9rem; margin-left: 0.5rem; font-weight: 400; }
+    .history-link { font-size: 0.9rem; margin-left: 0.6rem; }
+    .disclaimer { background: #fff4d6; border: 2px solid #d9a441; border-left-width: 6px; border-radius: 6px; padding: 0.8rem 1rem; margin: 1.2rem 0; }
+    .disclaimer strong { color: #6b4a12; }
+    pre { background: #2b2520; color: #f7efe4; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    :not(pre) > code { background: var(--cream); padding: 0.1rem 0.3rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #e6d8c6; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: var(--cream); }
+    .faq dt { font-weight: 700; margin-top: 1rem; }
+    .faq dd { margin: 0.3rem 0 0 0; }
+    .sources { font-size: 0.92rem; color: var(--muted); }
+    .site-footer { max-width: 820px; margin: 0 auto; padding: 1rem; border-top: 1px solid #eadfce; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 560px) { .site-nav .brand { width: 100%; margin-right: 0; } .site-nav a { padding: 0.3rem 0.6rem; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <span class="brand">British Cheeses</span>
+      <ul>
+        <li><a href="./">Types of Cheese</a></li>
+        <li><a href="rattle-dev-expert.html">Rattle Dev Expert</a></li>
+        <li><a href="lincolnshire-poacher-history.html" aria-current="page">Lincolnshire Poacher History</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>History of Lincolnshire Poacher Cheese</h1>
+    <p>Lincolnshire Poacher is a hard cheese made from unpasteurised (raw) cow&rsquo;s milk at Ulceby Grange Farm, near Alford in the Lincolnshire Wolds. The first batch was made in 1992, and the cheese has been made on the same family farm ever since.</p>
+
+    <h2>Origins in the Lincolnshire Wolds</h2>
+    <h3>A family farm since 1917</h3>
+    <p>The farm&rsquo;s story begins in 1917, when Fred Read took the tenancy of Ulceby Grange. The business, F.W. Read &amp; Sons, is still based there, and the family describes itself as five generations and over 100 years on the farm.</p>
+    <h3>From dairy farming to cheesemaking</h3>
+    <p>Dairying began at the farm in 1970 under Richard Jones. When his son Simon came back from agricultural college and wanted something to get involved with, he looked into making cheese on a small scale. He took a cheesemaking course at Reaseheath College and visited cheese dairies in the South West of England.</p>
+    <h3>The first batch in 1992</h3>
+    <p>Simon set up a small dairy with a 1,000-litre vat. With help from Welsh cheesemaker Dougal Campbell, who arrived with a tonic bottle of rennet and a sachet of starter, he made the first batch of cheese. The farm&rsquo;s own earlier history page dates that first batch to 17 February 1992. The recipe was based on Dougal&rsquo;s own cheese, called Tyn Gryg, and the farm&rsquo;s current account says cheesemaking has been done there by hand since 1992.</p>
+
+    <h2>Early success and growth</h2>
+    <p>The new cheese proved very popular. According to the farm&rsquo;s earlier history page, customers in the local cheese shop were rationed to a quarter of a pound each. Demand led Simon to take on a full-time cheesemaker, Richard Tagg, and in 1995 a larger cheese dairy was created in an old farm building on the farm. In 2000, Simon&rsquo;s brother Tim joined the business on the sales and marketing side.</p>
+
+    <h2>Cheesemaking style</h2>
+    <p>The farm has described the recipe as a cross between a traditional West Country Cheddar and a continental Alpine cheese such as Comt&eacute;, with small technical differences that give the cheese its own texture and flavour. The make includes cheddaring, in which the drained curd is cut and piled into blocks, before it is milled.</p>
+    <h3>Raw milk from the farm&rsquo;s own herd</h3>
+    <p>The cheese is made only with the farm&rsquo;s own unpasteurised milk, so the flavour shifts with the seasons. The farm says its breeding rotates between Holstein Friesian, Montb&eacute;liarde and Normande cattle. Today the herd includes about 230 milking cows, part of a mixed herd of around 460, grazing 780 acres of the Wolds.</p>
+    <h3>How it is made today</h3>
+    <p>The farm makes cheese every day of the year. Starter cultures and rennet are added in the morning, the set milk is cut into curds, and the curd is milled, salted by hand, filled into 20&nbsp;kg moulds and pressed for 36 hours.</p>
+
+    <h2>Maturation and varieties</h2>
+    <p>After pressing, each cheese is sealed and moved to the cheese store. The farm currently matures its cheeses for between 16 months and 4 years, tasting every batch to decide when each is at its best.</p>
+    <ul>
+      <li><strong>Lincolnshire Poacher</strong>: matured for sixteen to eighteen months; deeply savoury with a long umami finish.</li>
+      <li><strong>Vintage Lincolnshire Poacher</strong>: taste-selected and matured for eighteen to twenty-two months; nutty and Alpine in character.</li>
+      <li><strong>Smoked Lincolnshire Poacher</strong>: mature cheeses cold-smoked over dampened oak chips at a local family smokehouse.</li>
+      <li><strong>Fifty</strong>: began as a mistake when the steam was left on by accident, scalding the curd to a higher temperature. It spends around four years in the store and is rich and caramelised.</li>
+    </ul>
+    <p>Wikipedia describes the cheese as generally cylindrical, with a rind resembling granite.</p>
+
+    <h2>Recognition and awards</h2>
+    <ul>
+      <li>Supreme Champion at the 1996/7 British Cheese Awards (reported by Wikipedia).</li>
+      <li>Best British Cheese at the World Cheese Awards in 2001/2 (reported by Wikipedia).</li>
+      <li>Gold medals at the British Cheese Awards 2003/4 for both Lincolnshire Poacher and Smoked Lincolnshire Poacher (reported by Wikipedia).</li>
+      <li>2017: Lincolnshire Poacher named Best Hard Cheese at the Great British Cheese Awards.</li>
+      <li>2023: Vintage Lincolnshire Poacher won Best Raw Milk Farmhouse Cheese and Best Hard Cheese at the Artisan Cheese Awards.</li>
+      <li>2025: Vintage Lincolnshire Poacher won class Gold at the Virtual Cheese Awards, and the farm won The Patron&rsquo;s Award.</li>
+      <li>2026: Fifty named Best Specialist Cheesemakers Association Cheese at the Artisan Cheese Awards, and won Gold in Hard Cheese and Midlands Regional Winner at the Great British Food Awards.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://lincolnshirepoachercheese.com/pages/our-story" rel="noopener">Lincolnshire Poacher Cheese: Our Story</a></li>
+      <li><a href="https://lincolnshirepoachercheese.com/pages/the-process" rel="noopener">Lincolnshire Poacher Cheese: How our cheese is made</a></li>
+      <li><a href="https://lincolnshirepoachercheese.com/pages/awards" rel="noopener">Lincolnshire Poacher Cheese: Awards</a></li>
+      <li><a href="https://web.archive.org/web/2020/https://lincolnshirepoachercheese.com/about-us/history/" rel="noopener">Archived official history page (lincolnshirepoachercheese.com)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Lincolnshire_Poacher_cheese" rel="noopener">Wikipedia: Lincolnshire Poacher cheese</a></li>
+    </ul>
+
+    <h2>Explore more</h2>
+    <ul>
+      <li><a href="./">Types of Cheese</a>, including Lincolnshire Poacher and nine other British cheeses.</li>
+      <li><a href="rattle-dev-expert.html">Rattle Dev Expert</a>, on how this site is generated with proved Rattle.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Static pages generated by a formally proved <a href="rattle-dev-expert.html">Rattle</a> program. <a href="https://github.com/t4ylordanrw/rattle-british-cheeses">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>"#);
 }
